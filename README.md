@@ -64,6 +64,18 @@ Positions in PDF points (page 7), from `compare.csv` (206 rows; x for all, y for
 <tr><td>23</td><td>366</td><td>523.7423</td><td>523.7416</td><td>7.51e-04</td><td>185.1704</td><td>160.3006</td><td>2.49e+01</td></tr>
 <tr><td>76</td><td>451</td><td>499.0083</td><td>499.0094</td><td>-1.05e-03</td><td>160.3030</td><td>185.1716</td><td>-2.49e+01</td></tr>
 </table>
+## Figure overlays
+
+Red ring: a published dot the generator reproduces. Black `+`: the generated value (x always; y too for the dots on the y ramp). The pale grey dots without a ring are touching dots that were not read (`python make_overlays.py`).
+
+![Figure 3: 206 of 206 points reproduced](overlays/figure_3_overlay.png)
+
+Figure 3 of Knep et al. 2025 (CC BY 4.0), with markers added.
+
+![Figure 3, close-up: ramp dots](overlays/figure_3_zoom_ramp.png)
+
+Close-up of Figure 3 of Knep et al. 2025 (CC BY 4.0), with markers added.
+
 ## Supporting observations (`python checks.py`)
 
 1. **Dots read.** 206 isolated dots; drawn in increasing draw number (5 to 962); 179 have a draw number in 349-640 and 27 lie outside it.
@@ -158,6 +170,7 @@ cover the rest of the reproduction.
 | `replay.R` | the same in base R |
 | `checks.py` | supporting observations 1-6 |
 | `compare.csv` | published, generated and difference for every claimed value |
+| `make_overlays.py`, `overlays/` | draws the markers on Figure 3D of the PDF (needs PyMuPDF, matplotlib and the PDF in `sources/`) |
 | `requirements.txt` | `numpy`, `scipy` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.R`, and the `compare.csv` they write |
 
@@ -167,6 +180,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 Rscript replay.R
 cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
